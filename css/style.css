@@ -593,7 +593,7 @@ strong {
 /* ---------- 7. Hero ---------- */
 .hero {
   position: relative;
-  padding-block: clamp(4.5rem, 9vw, 7.5rem) clamp(4.5rem, 9vw, 7rem);
+  padding-block: clamp(4.5rem, 9vw, 7.5rem) clamp(7rem, 10vw, 8rem);
   overflow: hidden;
   text-align: center;
   background-color: var(--color-bg);
