@@ -295,11 +295,10 @@ const initReveal = () => {
   }
 
   const observer = new IntersectionObserver(
-    (entries, obs) => {
+    (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
+        // 화면에 들어오면 선명하게, 다시 벗어나면 흐리게 (양방향)
+        entry.target.classList.toggle('is-visible', entry.isIntersecting);
       });
     },
     { threshold: CONFIG.ui.revealThreshold, rootMargin: '0px 0px -40px 0px' }

@@ -1694,13 +1694,18 @@ strong {
 /* ---------- 14. Reveal ---------- */
 .js .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  translate: 0 18px;
+  filter: blur(9px);
+  transition:
+    opacity 0.8s var(--ease),
+    translate 0.8s var(--ease),
+    filter 0.8s var(--ease);
 }
 
 .js .reveal.is-visible {
   opacity: 1;
-  transform: none;
+  translate: 0 0;
+  filter: blur(0);
 }
 
 /* ---------- 15. Tablet (>= 768px) ---------- */
@@ -1822,7 +1827,8 @@ strong {
 
   .js .reveal {
     opacity: 1;
-    transform: none;
+    translate: none;
+    filter: none;
   }
 
   .code-window:hover {

@@ -82,7 +82,7 @@ Apple 제품 페이지의 문법을 참고해 **여백 · 타이포그래피 · 
 - **부드러운 스크롤**: 앵커 클릭 시 `scrollIntoView({ behavior: 'smooth' })`
 - **스크롤 탑 버튼**: 300px 이상 스크롤 시 등장 → 클릭 시 맨 위로
 - **헤더 배경 변경**: 60px 이상 스크롤 시 반투명 + blur + 그림자
-- **스크롤 애니메이션**: Intersection Observer(`threshold: 0.2`)로 `.reveal` 등장
+- **스크롤 애니메이션**: Intersection Observer(`threshold: 0.2`)로 `.reveal`이 흐림 → 선명하게 등장하고, 화면을 벗어나면 다시 흐려짐
 - **현재 섹션 표시**: 스크롤 위치에 따라 네비게이션 링크 강조
 - **타이핑 효과**: Hero 부제목이 문구를 타이핑/삭제하며 순환
 - **폼 유효성 검사**: 실시간 에러 표시, 제출 시 첫 번째 오류 필드로 포커스
@@ -521,7 +521,7 @@ https://pikachu141695.github.io/Mission2-1/
 - [x] 스크롤 탑 버튼 (300px, README 명시)
 - [x] 네비게이션 배경 변경 (60px, README 명시)
 - [x] 다크 모드 + `localStorage` 유지
-- [x] Intersection Observer 스크롤 애니메이션 (threshold 0.2)
+- [x] Intersection Observer 스크롤 애니메이션 (threshold 0.2, blur ↔ clear 양방향)
 - [x] 폼 필수값 · 이메일 형식 · 필드 근처 에러 메시지 · 성공 메시지
 
 ### ES6+ & 배열 메서드
