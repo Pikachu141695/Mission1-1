@@ -63,7 +63,7 @@ Apple 제품 페이지의 문법을 참고해 **여백 · 타이포그래피 · 
 - **색** — 라이트는 `#ffffff` / `#f5f5f7`, 다크는 `#000000` / `#1d1d1f`. 포인트 컬러는 시스템 블루 `#0071e3`(다크 `#2997ff`)입니다.
 - **재질** — 반투명 sticky 헤더(`backdrop-filter`), 1px 헤어라인, 부드러운 그림자, 18~28px 라운드.
 - **구성** — 상단 프로모 바 → 중앙 정렬 Hero → Bento Skills → 카드형 Projects → 2열 Contact → 링크가 있는 Footer.
-- **인터랙션** — pill 형태 필터, hover 시 살짝 떠오르는 카드, 스크롤 힌트, 타이핑 효과, `prefers-reduced-motion` 대응.
+- **인터랙션** — pill 형태 필터, hover 시 살짝 떠오르는 카드, 스크롤 힌트, 역할 문구 크로스페이드, `prefers-reduced-motion` 대응.
 
 > 모든 스타일은 `:root` 디자인 토큰에서 파생되며, `[data-theme="dark"]`에서는 색과 그림자만 교체합니다.
 
@@ -84,7 +84,7 @@ Apple 제품 페이지의 문법을 참고해 **여백 · 타이포그래피 · 
 - **헤더 배경 변경**: 60px 이상 스크롤 시 반투명 + blur + 그림자
 - **스크롤 애니메이션**: Intersection Observer(`threshold: 0.2`)로 `.reveal`이 흐림 → 선명하게 등장하고, 화면을 벗어나면 다시 흐려짐
 - **현재 섹션 표시**: 스크롤 위치에 따라 네비게이션 링크 강조
-- **타이핑 효과**: Hero 부제목이 문구를 타이핑/삭제하며 순환
+- **역할 문구 전환**: Hero 부제목이 타이핑 대신 blur + fade + slide로 문구를 부드럽게 교체
 - **폼 유효성 검사**: 실시간 에러 표시, 제출 시 첫 번째 오류 필드로 포커스
 
 ### 외부 API 연동
@@ -126,7 +126,7 @@ Mission2-1/
 ├─ css/
 │  └─ style.css                # 디자인 토큰 + 전체 스타일 (mobile first)
 ├─ js/
-│  ├─ config.js                # GitHub 아이디 · 기준값 · 타이핑 문구 설정
+│  ├─ config.js                # GitHub 아이디 · 기준값 · Hero 역할 문구 설정
 │  └─ main.js                  # 상태 · 이벤트 · 렌더링 · API · 폼 검사
 ├─ images/
 │  ├─ profile.png              # 프로필 이미지
@@ -352,7 +352,7 @@ const loadProjects = async ({ force = false } = {}) => {
 - `aria-expanded`, `aria-controls`, `aria-pressed`, `aria-invalid`, `aria-live`, `aria-current` 사용
 - 키보드만으로 모든 기능 사용 가능 + `:focus-visible` 아웃라인
 - 본문 바로가기 **skip link**
-- `prefers-reduced-motion` 사용자는 애니메이션·타이핑 효과 최소화
+- `prefers-reduced-motion` 사용자는 애니메이션·문구 전환 최소화
 - 텍스트 대비를 고려한 라이트/다크 팔레트
 
 ---
@@ -401,7 +401,7 @@ themeToggle.addEventListener('click', () => {                // 2) 이벤트 연
 - **구조분해 할당**: 필요한 값만 꺼내 코드 의도를 드러냅니다.
   ```js
   const normalizeRepo = ({ name, html_url, stargazers_count, topics = [] }) => ({ ... });
-  const { phrases, typeSpeed, deleteSpeed } = CONFIG.typing;
+  const { phrases, interval } = CONFIG.roles;
   ```
 - **map**: 원본 배열을 같은 길이의 새 배열로 변환합니다. (API 데이터 → 카드 HTML)
 - **filter**: 조건을 만족하는 항목만 남깁니다. (포크 제외, 언어 필터)
@@ -543,7 +543,7 @@ https://pikachu141695.github.io/Mission2-1/
 
 ### 보너스
 - [x] 언어별 프로젝트 필터 (`Array.filter`)
-- [x] Hero 타이핑 효과
+- [x] Hero 역할 문구 크로스페이드 (blur + fade + slide)
 - [x] 시스템 다크 모드 감지 (`prefers-color-scheme`)
 - [ ] 폼 실제 전송 (Formspree/EmailJS) — 데모용으로 미연동
 

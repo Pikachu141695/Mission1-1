@@ -36,7 +36,7 @@ const dom = {
   navLinks: $$('.nav-link'),
   scrollTop: $('#scroll-top'),
   sections: $$('main section[id]'),
-  typedText: $('#typed-text'),
+  heroRole: $('#hero-role'),
 
   // Projects
   projectsSection: $('#projects'),
@@ -308,45 +308,36 @@ const initReveal = () => {
 };
 
 /* ==========================================================================
-   7. Hero 타이핑 효과
+   7. Hero 역할 문구 크로스페이드
    ========================================================================== */
 
-const initTyping = () => {
-  const element = dom.typedText;
-  if (!element) return;
+const initRoleRotator = () => {
+  const container = dom.heroRole;
+  if (!container) return;
 
-  const { phrases, typeSpeed, deleteSpeed, holdTime } = CONFIG.typing;
+  const { phrases, interval } = CONFIG.roles;
+  if (phrases.length === 0) return;
 
-  if (prefersReducedMotion.matches) {
-    element.textContent = phrases[0];
+  if (prefersReducedMotion.matches || phrases.length === 1) {
+    container.textContent = phrases[0];
     return;
   }
 
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let deleting = false;
+  container.innerHTML = phrases
+    .map(
+      (phrase, index) =>
+        `<span class="hero-role-item${index === 0 ? ' is-active' : ''}">${escapeHtml(phrase)}</span>`
+    )
+    .join('');
 
-  const tick = () => {
-    const phrase = phrases[phraseIndex];
-    element.textContent = phrase.slice(0, charIndex);
+  const items = $$('.hero-role-item', container);
+  let index = 0;
 
-    let delay = deleting ? deleteSpeed : typeSpeed;
-
-    if (!deleting && charIndex === phrase.length) {
-      deleting = true;
-      delay = holdTime;
-    } else if (deleting && charIndex === 0) {
-      deleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      delay = 320;
-    } else {
-      charIndex += deleting ? -1 : 1;
-    }
-
-    window.setTimeout(tick, delay);
-  };
-
-  tick();
+  window.setInterval(() => {
+    items[index].classList.remove('is-active');
+    index = (index + 1) % items.length;
+    items[index].classList.add('is-active');
+  }, interval);
 };
 
 /* ==========================================================================
@@ -908,7 +899,7 @@ const init = () => {
   initSmoothScroll();
   initActiveNavigation();
   initReveal();
-  initTyping();
+  initRoleRotator();
   initProjects();
   initForm();
   initFooter();
