@@ -519,12 +519,10 @@ const getVisibleProjects = () =>
     : state.projects.filter(({ language }) => language === state.activeLanguage);
 
 const getLanguageCounts = () => {
-  const counts = new Map();
-
-  state.projects.forEach((repo) => {
-    if (!repo.language) return;
-    counts.set(repo.language, (counts.get(repo.language) || 0) + 1);
-  });
+  const counts = state.projects.reduce((acc, { language }) => {
+    if (language) acc.set(language, (acc.get(language) || 0) + 1);
+    return acc;
+  }, new Map());
 
   return Array.from(counts.entries()).sort(
     (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
