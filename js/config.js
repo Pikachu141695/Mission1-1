@@ -40,4 +40,17 @@ const CONFIG = Object.freeze({
     /** 문구가 바뀌는 간격 (ms) */
     interval: 3200,
   }),
+
+  heroTyping: Object.freeze({
+    /** "Hello, I'm Pikachu."를 세 부분으로 나눠 타이핑합니다. */
+    prefix: "Hello, I'm ",
+    name: 'Pikachu',
+    suffix: '.',
+    /** 글자 하나가 나타나는 간격 (ms) */
+    speed: 85,
+    /** 페이지 진입 후 타이핑 시작까지 대기 (ms) */
+    startDelay: 350,
+    /** 타이핑 완료 후 커서가 사라지기까지 (ms) */
+    caretHideDelay: 1800,
+  }),
 });

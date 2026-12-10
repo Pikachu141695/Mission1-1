@@ -37,6 +37,7 @@ const dom = {
   scrollTop: $('#scroll-top'),
   sections: $$('main section[id]'),
   heroRole: $('#hero-role'),
+  heroTitleStage: $('#hero-title-stage'),
 
   // Projects
   projectsSection: $('#projects'),
@@ -308,8 +309,65 @@ const initReveal = () => {
 };
 
 /* ==========================================================================
-   7. Hero 역할 문구 크로스페이드
+   7. Hero 제목 타이핑 & 역할 문구 크로스페이드
    ========================================================================== */
+
+const initHeroTyping = () => {
+  const stage = dom.heroTitleStage;
+  if (!stage) return;
+
+  const prefixEl = $('.hero-typed-prefix', stage);
+  const nameEl = $('.hero-typed-name', stage);
+  const suffixEl = $('.hero-typed-suffix', stage);
+  const caret = $('.hero-caret', stage);
+  if (!prefixEl || !nameEl || !suffixEl || !caret) return;
+
+  const { prefix, name, suffix, speed, startDelay, caretHideDelay } = CONFIG.heroTyping;
+
+  const renderText = (count) => {
+    prefixEl.textContent = prefix.slice(0, Math.min(count, prefix.length));
+    nameEl.textContent = name.slice(
+      0,
+      Math.max(0, Math.min(count - prefix.length, name.length))
+    );
+    suffixEl.textContent = suffix.slice(
+      0,
+      Math.max(0, Math.min(count - prefix.length - name.length, suffix.length))
+    );
+  };
+
+  const complete = () => {
+    renderText(prefix.length + name.length + suffix.length);
+    stage.classList.add('is-complete');
+  };
+
+  // 모션 최소화 환경에서는 타이핑 없이 완성된 문구만 보여줍니다.
+  if (prefersReducedMotion.matches) {
+    complete();
+    return;
+  }
+
+  // HTML에 들어 있는 완성 문구를 지우고 한 글자씩 다시 그립니다.
+  renderText(0);
+  caret.classList.add('is-visible');
+
+  const total = prefix.length + name.length + suffix.length;
+  let count = 0;
+
+  const typeNext = () => {
+    count += 1;
+    renderText(count);
+
+    if (count < total) {
+      window.setTimeout(typeNext, speed);
+      return;
+    }
+
+    window.setTimeout(() => stage.classList.add('is-complete'), caretHideDelay);
+  };
+
+  window.setTimeout(typeNext, startDelay);
+};
 
 const initRoleRotator = () => {
   const container = dom.heroRole;
@@ -897,6 +955,7 @@ const init = () => {
   initSmoothScroll();
   initActiveNavigation();
   initReveal();
+  initHeroTyping();
   initRoleRotator();
   initProjects();
   initForm();

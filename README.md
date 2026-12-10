@@ -63,7 +63,7 @@ Apple 제품 페이지의 문법을 참고해 **여백 · 타이포그래피 · 
 - **색** — 라이트는 `#ffffff` / `#f5f5f7`, 다크는 `#000000` / `#1d1d1f`. 포인트 컬러는 시스템 블루 `#0071e3`(다크 `#2997ff`)입니다.
 - **재질** — 반투명 sticky 헤더(`backdrop-filter`), 1px 헤어라인, 부드러운 그림자, 18~28px 라운드.
 - **구성** — 상단 프로모 바 → 중앙 정렬 Hero → Bento Skills → 카드형 Projects → 2열 Contact → 링크가 있는 Footer.
-- **인터랙션** — pill 형태 필터, hover 시 살짝 떠오르는 카드, 스크롤 힌트, 역할 문구 크로스페이드, `prefers-reduced-motion` 대응.
+- **인터랙션** — pill 형태 필터, hover 시 살짝 떠오르는 카드, 스크롤 힌트, Hero 타이핑 효과, 역할 문구 크로스페이드, `prefers-reduced-motion` 대응.
 
 > 모든 스타일은 `:root` 디자인 토큰에서 파생되며, `[data-theme="dark"]`에서는 색과 그림자만 교체합니다.
 
@@ -84,7 +84,8 @@ Apple 제품 페이지의 문법을 참고해 **여백 · 타이포그래피 · 
 - **헤더 배경 변경**: 60px 이상 스크롤 시 반투명 + blur + 그림자
 - **스크롤 애니메이션**: Intersection Observer(`threshold: 0.2`)로 `.reveal`이 흐림 → 선명하게 등장하고, 화면을 벗어나면 다시 흐려짐
 - **현재 섹션 표시**: 스크롤 위치에 따라 네비게이션 링크 강조
-- **역할 문구 전환**: Hero 부제목이 타이핑 대신 blur + fade + slide로 문구를 부드럽게 교체
+- **Hero 타이핑 효과**: 제목 `Hello, I'm Pikachu.`가 한 글자씩 나타나고, 완료 후 커서가 부드럽게 사라짐
+- **역할 문구 전환**: Hero 부제목이 blur + fade + slide로 문구를 부드럽게 교체
 - **폼 유효성 검사**: 실시간 에러 표시, 제출 시 첫 번째 오류 필드로 포커스
 
 ### 외부 API 연동
@@ -126,7 +127,7 @@ Mission2-1/
 ├─ css/
 │  └─ style.css                # 디자인 토큰 + 전체 스타일 (mobile first)
 ├─ js/
-│  ├─ config.js                # GitHub 아이디 · 기준값 · Hero 역할 문구 설정
+│  ├─ config.js                # GitHub 아이디 · 기준값 · Hero 타이핑/역할 문구 설정
 │  └─ main.js                  # 상태 · 이벤트 · 렌더링 · API · 폼 검사
 ├─ images/
 │  ├─ profile.png              # 프로필 이미지
@@ -190,6 +191,7 @@ const CONFIG = Object.freeze({
 | 모바일 브레이크포인트 | **768px** | `css/style.css` |
 | 데스크톱 브레이크포인트 | **1024px** | `css/style.css` |
 | GitHub API 페이지 크기 | **100개** | `CONFIG.github.perPage` |
+| Hero 타이핑 속도 | **85ms/글자** | `CONFIG.heroTyping.speed` |
 | 폴더 제외 여부 | 포크 저장소 제외 | `CONFIG.github.includeForks` |
 
 ---
@@ -543,6 +545,7 @@ https://pikachu141695.github.io/Mission2-1/
 
 ### 보너스
 - [x] 언어별 프로젝트 필터 (`Array.filter`)
+- [x] Hero 제목 타이핑 효과 (보너스 2)
 - [x] Hero 역할 문구 크로스페이드 (blur + fade + slide)
 - [x] 시스템 다크 모드 감지 (`prefers-color-scheme`)
 - [ ] 폼 실제 전송 (Formspree/EmailJS) — 데모용으로 미연동
