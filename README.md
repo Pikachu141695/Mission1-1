@@ -1,10 +1,10 @@
-# Mission 2-1 · Portfolio
+# Mission 1-1 · Portfolio
 
 > **HTML · CSS · JavaScript만으로 만든 반응형 포트폴리오**
 > 외부 라이브러리 0개. DOM 조작 · 이벤트 · 비동기 · 상태 관리 패턴을 직접 구현했습니다.
 
-- **저장소**: <https://github.com/Pikachu141695/Mission2-1>
-- **배포 URL**: <https://pikachu141695.github.io/Mission2-1/>
+- **저장소**: <https://github.com/Pikachu141695/Mission1-1>
+- **배포 URL**: <https://pikachu141695.github.io/Mission1-1/>
   - GitHub Pages에서 **Source: `main` / `/ (root)`** 로 설정하면 위 주소에서 바로 열립니다. (배포 방법은 아래 [배포](#배포-github-pages) 참고)
 
 ---
@@ -122,7 +122,7 @@ Apple 제품 페이지의 문법을 참고해 **여백 · 타이포그래피 · 
 ## 폴더 구조
 
 ```text
-Mission2-1/
+Mission1-1/
 ├─ index.html                  # 메인 페이지 (시맨틱 마크업)
 ├─ css/
 │  └─ style.css                # 디자인 토큰 + 전체 스타일 (mobile first)
@@ -454,9 +454,9 @@ DOM을 직접 조작하는 대신 **상태를 먼저 바꾸고 상태에서 화�
 ```bash
 git init
 git add .
-git commit -m "feat: Mission 2-1 portfolio"
+git commit -m "feat: Mission 1-1 portfolio"
 git branch -M main
-git remote add origin https://github.com/Pikachu141695/Mission2-1.git
+git remote add origin https://github.com/Pikachu141695/Mission1-1.git
 git push -u origin main
 ```
 
@@ -468,10 +468,10 @@ git push -u origin main
 4. 1~2분 뒤 아래 주소에서 접속
 
 ```text
-https://pikachu141695.github.io/Mission2-1/
+https://pikachu141695.github.io/Mission1-1/
 ```
 
-> 저장소 이름이 `Mission2-1`이므로 URL에 **대소문자까지 동일하게** `/Mission2-1/`이 들어갑니다.
+> 저장소 이름이 `Mission1-1`이므로 URL에 **대소문자까지 동일하게** `/Mission1-1/`이 들어갑니다.
 > 페이지가 404라면 Settings → Pages의 배포 상태와 브랜치 설정을 다시 확인하세요.
 
 ### 3. 배포 후 확인할 것
