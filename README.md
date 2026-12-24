@@ -25,7 +25,7 @@
 | 3 | [다크 모드](#다크-모드) | 고른 테마를 브라우저에 저장해서 다시 열어도 또 누를 필요가 없습니다. |
 | 4 | [Projects의 네 가지 상태](#projects의-네-가지-상태) | 기다리는 중이거나 실패했을 때도 빈 화면 대신 무슨 일인지 알려 줍니다. |
 | 5 | [문의 폼](#문의-폼) | 잘못 적으면 그 칸 바로 아래에 이유를 보여 줘서 어디를 고칠지 알 수 있습니다. |
-| 6 | [상태 관리 패턴](#상태-관리-패턴-이벤트--상태--렌더링) | 이벤트는 값만 바꾸고 render 함수가 그 값으로 화면을 그려, 둘이 어긋나지 않습니다. |
+| 6 | [상태 관리 패턴](#상태-관리-패턴-이벤트--상태--렌더링) | 테마, 메뉴, 필터, 폼은 이벤트가 값을 바꾸고 render 함수가 그 값으로 화면을 그려, 둘이 어긋나지 않습니다. |
 | 7 | [배포 후 확인](#3-배포-후-확인할-것) | GitHub Pages에 올렸고, 어디까지 확인했는지 표에 나눠 적었습니다. |
 
 ### 짧은 시연
@@ -41,7 +41,7 @@ python -m http.server 8111
 | 순서 | 할 일 | 보여야 하는 것 |
 | --- | --- | --- |
 | 1 | <http://localhost:8111> 열기 | 제목이 한 글자씩 나타나고, Projects에 저장소 카드 |
-| 2 | 해 모양 버튼을 누르고 F5 | 어두운 화면이 그대로 유지 |
+| 2 | 테마 버튼(해 또는 달 모양)을 누르고 F5 | 바꾼 테마가 그대로 유지 |
 | 3 | 창 폭을 768px보다 좁게 줄이기 | 메뉴가 사라지고 햄버거 버튼이 나타남 |
 | 4 | Contact에서 빈 칸으로 `메시지 보내기` | 세 칸 아래에 각각 안내 문구 |
 | 5 | 인터넷을 끊고 새 탭에서 같은 주소 열기 | `프로젝트를 불러올 수 없습니다`와 `다시 시도` 버튼 |
@@ -61,7 +61,7 @@ python -m http.server 8111
 | 네비게이션에서 각 섹션으로 가는 앵커 링크 | O | `#about 있음, #skills 있음, #projects 있음, #contact 있음` | [기록](#처음-열기), [코드](index.html#L68-L73) |
 | 모든 이미지의 `alt`, 폼 `<label>`의 for-id 연결 | O | 이미지에 `alt`가 있고 `for="email" id="email"` 등 3개 모두 연결 | [기록](#처음-열기), [코드](index.html#L415-L457) |
 | `:root` 변수(색, 폰트, 간격)와 `[data-theme="dark"]` 변수 | O | 색, 글꼴, 간격을 변수로 정의. 다크에서는 색과 그림자만 바꿈 | [변수](css/style.css#L10-L78), [다크](css/style.css#L80-L116) |
-| 네비게이션 Flexbox (로고 왼쪽, 메뉴 오른쪽) | O | `로고 100~210, 메뉴 551~803, 버튼 묶음 1144~1180` (예시 그림과 같은 배치) | [기록](#화면-너비별-배치), [코드](css/style.css#L447-L454) |
+| 네비게이션 Flexbox (로고 왼쪽, 메뉴 오른쪽) | O | `로고 100~210, 메뉴 551~803, 버튼 묶음 1144~1180`. 로고는 왼쪽, 버튼 묶음은 오른쪽 끝이고 메뉴는 그 사이. 과제 예시 그림의 배치를 따름 | [기록](#화면-너비별-배치), [코드](css/style.css#L447-L454) |
 | Projects 카드 Grid (`auto-fit`, `minmax`) | O | 390px 1열, 768px 2열, 1024px 이상 3열 | [기록](#화면-너비별-배치), [코드](css/style.css#L1207-L1212) |
 | 모바일 퍼스트, 브레이크포인트 768px와 1024px | O | 기본이 1열이고 768px, 1024px에서 넓은 배치를 덧붙임 | [설명](#반응형-설계), [코드](css/style.css#L1758-L1851) |
 | 버튼과 카드의 hover와 transition, 카드의 box-shadow | O | 카드는 위로 4px 뜨고 그림자가 진해지며, 버튼은 색이 바뀜 | [기록](#효과와-키보드), [버튼](css/style.css#L328-L358), [카드](css/style.css#L990-L1004) |
@@ -71,7 +71,7 @@ python -m http.server 8111
 | 요구사항 | 달성 | 실제 결과 | 확인할 곳 |
 | --- | --- | --- | --- |
 | `const`, `let`만 사용, `onclick` 대신 `addEventListener`, 인라인 `style` 금지 | O | `var 선언: 0건`, `onclick, onsubmit, oninput, style= : 0건` | [검색](#콘솔-오류와-코드-검색) |
-| `querySelector(All)`, `textContent`, `innerHTML`, `classList`, click, submit, scroll, input 이벤트 | O | `focusout`, `keydown`까지 처리하고 `preventDefault()`로 기본 동작을 막음 | [선택](js/main.js#L26-L54), [변경](js/main.js#L843-L867), [검색](#콘솔-오류와-코드-검색) |
+| `querySelector(All)`, `textContent`, `innerHTML`, `classList`, click, submit, scroll, input 이벤트 | O | `focusout`, `keydown`까지 처리하고 `preventDefault()`로 기본 동작을 막음 | [선택](js/main.js#L26-L54), [변경](js/main.js#L843-L867), [innerHTML](js/main.js#L677-L690), [이벤트](docs/browser-check.md#코드-검색) |
 | 모바일 햄버거: 누르면 메뉴가 나오고 다시 누르면 사라짐 (`classList.toggle('active')`) | O | `class="nav-menu active"`, 다시 누르면 `class="nav-menu"` | [기록](#메뉴와-스크롤), [코드](js/main.js#L153-L170) |
 | 메뉴를 누르면 해당 섹션으로 부드럽게 이동 | O | scrollY가 `163, 1290, 2207` 순으로 늘며 Projects에 도착 | [기록](#메뉴와-스크롤), [코드](js/main.js#L232-L256) |
 | 300px 이상에서 맨 위로 버튼, 누르면 맨 위로 | O | 299에서 `hidden`, 300에서 `visible`, 누르면 scrollY 0 | [기록](#메뉴와-스크롤), [코드](js/main.js#L203-L229) |
@@ -95,7 +95,7 @@ python -m http.server 8111
 
 | 요구사항 | 달성 | 실제 결과 | 확인할 곳 |
 | --- | --- | --- | --- |
-| VS Code와 Live Server로 개발 환경 구성 | O | 개발 도구에 `VS Code + Live Server, Chrome DevTools`, 여는 순서도 적음 | [도구](#사용-기술), [방법](#실행-방법) |
+| VS Code와 Live Server로 개발 환경 구성 | O | 개발 도구는 `VS Code + Live Server, Chrome DevTools`. 여는 순서를 적었고 화면 기록은 없음 | [도구](#사용-기술), [방법](#실행-방법) |
 | React, Vue, jQuery, Bootstrap, Tailwind 등 외부 라이브러리 금지 | O | 밖에서 불러오는 것은 Google Fonts뿐. 아이콘은 HTML에 적은 SVG와 글자 기호 | [검색](#콘솔-오류와-코드-검색), [기술](#사용-기술) |
 | GitHub Pages로 배포, 접속 URL | O | 배포 기록 `success`, 커밋 `0dd6dea`, 2026-12-23T05:45:00Z | [배포](#배포-github-pages) |
 | 배포 주소에서 반응형, 인터랙션, API 연동, 폼 검사가 모두 동작 | △ | 같은 코드를 로컬 서버에서 확인. 배포 주소에서 확인한 기록은 없음 | [표](#3-배포-후-확인할-것) |
@@ -118,7 +118,7 @@ python -m http.server 8111
 | 시맨틱 태그를 쓰는 이유와 구조를 설계한 기준 | 태그 이름이 영역의 역할을 알려 주기 때문이며, 역할이 바뀌는 경계마다 나눴습니다. | [설명](#1-시맨틱-태그를-왜-쓰고-어떤-기준으로-구조를-설계했나) |
 | Flexbox와 Grid의 차이, 언제 무엇을 고르는지 | 한 줄로 늘어놓을 때는 Flexbox, 행과 열을 함께 맞출 때는 Grid를 씁니다. | [설명](#2-flexbox와-grid의-차이-언제-무엇을-선택하나) |
 | querySelector로 고르고 addEventListener로 연결하는 흐름 | 화면의 요소를 먼저 찾고, 그 요소에서 일이 생기면 실행할 함수를 걸어 둡니다. | [설명](#3-queryselector로-dom을-선택하고-addeventlistener로-이벤트를-연결하는-흐름) |
-| 화살표 함수, 구조분해 할당, map과 filter를 왜 어떻게 쓰는지 | 필요한 값만 꺼내고 목록을 map으로 바꾸고 filter로 거르면, 코드가 짧고 뜻이 분명합니다. | [설명](#4-화살표-함수-구조분해-할당-배열-메서드는-왜-필요하고-어떻게-쓰나) |
+| 화살표 함수, 구조분해 할당, map과 filter를 왜 어떻게 쓰는지 | 콜백은 화살표 함수로 짧게 쓰고 필요한 값만 꺼내며, 목록을 map으로 바꾸고 filter로 걸러 코드가 짧고 뜻이 분명합니다. | [설명](#4-화살표-함수-구조분해-할당-배열-메서드는-왜-필요하고-어떻게-쓰나) |
 | fetch와 async/await, 로딩, 성공, 실패를 화면에 나타낸 방법 | 요청 전에는 로딩, 결과에 따라 성공, 빈 상태, 에러로 값을 바꾸고 그 값대로 그립니다. | [설명](#5-fetch--asyncawait로-데이터를-가져오고-상태를-ui로-표현하는-방법), [기록](#projects의-네-가지-상태) |
 | 이벤트, 상태 변경, DOM 업데이트가 연결되는 방식 | 이벤트가 state의 값을 바꾸면 render 함수가 그 값을 읽어 화면(DOM)을 다시 만듭니다. | [설명](#6-이벤트--상태-변경--dom-업데이트가-어떻게-연결되는가-react의-기초) |
 
@@ -198,7 +198,7 @@ Apple 제품 페이지의 문법을 참고해 **여백 · 타이포그래피 · 
 - **구성**: 상단 프로모 바 → 중앙 정렬 Hero → Bento Skills → 카드형 Projects → 2열 Contact → 링크가 있는 Footer.
 - **인터랙션**: pill 형태 필터, hover 시 살짝 떠오르는 카드, 스크롤 힌트, Hero 타이핑 효과, 역할 문구 크로스페이드, `prefers-reduced-motion` 대응.
 
-> 모든 스타일은 `:root` 디자인 토큰에서 파생되며, `[data-theme="dark"]`에서는 색과 그림자만 교체합니다.
+> 색, 글꼴, 간격은 `:root` 디자인 토큰(변수)을 기본으로 쓰고, `[data-theme="dark"]`에서는 색과 그림자만 교체합니다. 코드 창 등 일부 색은 직접 적었습니다.
 
 ---
 
@@ -302,7 +302,7 @@ python -m http.server 8000
 
 ### GitHub 아이디 바꾸기
 
-`js/config.js`의 한 줄만 수정하면 됩니다.
+프로젝트 목록은 `js/config.js`의 한 줄로 바꿉니다. `index.html`에 적힌 GitHub 링크 5곳은 따로 고칩니다. 같은 탭에는 받아 둔 목록이 5분 동안 남습니다.
 
 ```js
 const CONFIG = Object.freeze({
@@ -347,7 +347,7 @@ style="..." 속성이 있는 요소: 0개, on으로 시작하는 속성이 있�
 
 ### 화면 너비별 배치
 
-390px에서는 햄버거와 1열, 768px부터 메뉴가 펼쳐지고 2열, 1024px부터 카드가 3열입니다.
+390px에서는 햄버거와 1열, 768px에서는 메뉴가 펼쳐지고 2열, 1024px에서는 카드가 3열입니다.
 
 ```text
 == 화면 너비별 배치
@@ -542,7 +542,7 @@ $ grep -oE '\.(map|filter|forEach|reduce)\(' js/main.js | sort | uniq -c
 
 ## 설정값 한눈에 보기
 
-과제에서 "기준값은 자유롭게 변경 가능하나 README에 명시"라고 한 값들입니다.
+과제에서 "기준값은 자유 변경 가능하나 README에 명시"라고 한 값(60px, 300px, 0.2)과 주요 설정값입니다.
 
 | 항목 | 값 | 코드 위치 |
 | --- | --- | --- |
@@ -579,7 +579,7 @@ const state = {
 };
 ```
 
-이벤트 핸들러는 **state만 바꾸고**, 화면은 항상 **render 함수**가 state를 읽어서 그립니다.
+테마, 메뉴, 필터, 폼, API는 이벤트가 **state를 바꾸고** **render 함수**가 state를 읽어 화면을 그립니다. 스크롤과 등장 효과는 state 없이 class를 바로 바꿉니다.
 
 | # | 사용자 이벤트 | 바뀌는 상태 | 호출되는 렌더 함수 | 화면 변화 |
 | --- | --- | --- | --- | --- |
@@ -650,8 +650,12 @@ const loadProjects = async ({ force = false } = {}) => {
       .sort(sortRepos);
     // ...
   } catch (error) {
+    state.projects = [];
     state.projectsStatus = 'error';
-    state.projectsError = error.message;
+    state.projectsError =
+      error.name === 'TypeError'
+        ? '네트워크 연결을 확인한 뒤 다시 시도해 주세요.'
+        : error.message || '알 수 없는 오류가 발생했습니다.';
   } finally {
     renderProjects();                     // 상태에 맞는 UI
   }
@@ -697,7 +701,7 @@ const loadProjects = async ({ force = false } = {}) => {
 | 구간 | 레이아웃 |
 | --- | --- |
 | ~767px | 1열, 햄버거 메뉴, Hero 코드 창은 글 아래에 표시, 카드 1열 |
-| 768px~ | 네비게이션 가로 표시, About 2열, Contact 2열, 햄버거 숨김, Skills와 카드 2열 |
+| 768px~ | 네비게이션 가로 표시, About 2열, Contact 2열, 햄버거 숨김, Skills와 카드 2열(약 910px부터는 3열) |
 | 1024px~ | Hero는 한 열 그대로이고 여백이 넓어짐, Skills와 프로젝트 3열 |
 
 ### Flexbox vs Grid: 이 프로젝트에서의 선택 기준
@@ -741,7 +745,7 @@ const loadProjects = async ({ force = false } = {}) => {
 - Grid는 **2차원** 레이아웃입니다. 행/열 트랙을 정의하고 아이템을 셀에 배치합니다.
 - 이 프로젝트에서는 네비게이션·버튼·푸터처럼 **한 줄 정렬**은 Flexbox,
   카드 목록·About/Contact처럼 **열과 행을 함께 맞춰야 하는 곳**은 Grid를 사용했습니다.
-- Grid의 `auto-fit` + `minmax()`는 미디어 쿼리 없이도 카드 개수에 맞춰 열 수가 자동으로 바뀝니다.
+- Grid의 `auto-fit` + `minmax()`는 미디어 쿼리 없이도 화면 너비에 맞춰 열 수가 자동으로 바뀝니다.
 
 ### 3. querySelector로 DOM을 선택하고 addEventListener로 이벤트를 연결하는 흐름
 
@@ -773,7 +777,7 @@ themeToggle.addEventListener('click', () => {                // 2) 이벤트 연
   ```
 - **map**: 원본 배열을 같은 길이의 새 배열로 변환합니다. (API 데이터 → 카드 HTML)
 - **filter**: 조건을 만족하는 항목만 남깁니다. (포크 제외, 언어 필터)
-- **forEach**: 각 항목에 대해 부수 효과를 실행합니다. (DOM 요소마다 이벤트 연결)
+- **forEach**: 각 항목에 대해 부수 효과를 실행합니다. (메뉴 강조 바꾸기, Observer 등록, 폼 칸 검사)
 - **reduce**: 언어별 개수를 하나의 객체로 누적합니다.
 
 ### 5. fetch + async/await로 데이터를 가져오고 상태를 UI로 표현하는 방법
@@ -785,7 +789,7 @@ themeToggle.addEventListener('click', () => {                // 2) 이벤트 연
 
 ### 6. 이벤트 → 상태 변경 → DOM 업데이트가 어떻게 연결되는가? (React의 기초)
 
-이 프로젝트의 모든 기능은 같은 사이클을 따릅니다.
+값을 기억해야 하는 테마, 메뉴, API, 필터, 폼은 모두 같은 사이클을 따릅니다.
 
 ```text
 사용자 이벤트  →  state 변경  →  render 함수  →  DOM 변경
@@ -806,7 +810,7 @@ DOM을 직접 조작하는 대신 **상태를 먼저 바꾸고 상태에서 화�
 | `403` + "호출 한도를 초과했습니다" | 시간당 60회 제한 | 안내된 초기화 시각 이후 재시도, 새로고침 반복 자제 |
 | `404` + "GitHub 사용자를 찾을 수 없습니다" | `config.js`의 username 오타 | `CONFIG.github.username` 확인 |
 | 프로젝트가 하나도 안 보임 | 모든 저장소가 포크이거나 비공개 | `includeForks: true`로 변경하거나 공개 저장소 생성 |
-| 다크 모드가 새로고침 후 풀림 | `localStorage` 차단(시크릿 모드 등) | 일반 창에서 확인 |
+| 다크 모드가 새로고침 후 풀림 | 브라우저가 사이트 데이터 저장을 막음(`localStorage` 차단) | 차단 설정을 풀고 다시 확인 |
 | 폰트가 다르게 보임 | Google Fonts 차단 | 시스템 폰트로 자동 대체 (기능 영향 없음) |
 
 > **레이트 리밋 확인**: <https://api.github.com/rate_limit>
