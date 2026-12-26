@@ -23,7 +23,7 @@ const CONFIG = Object.freeze({
 
   contact: Object.freeze({
     /** Formspree 폼 주소. 이 주소는 HTML의 action처럼 공개되는 값이라 비밀 키가 아닙니다. */
-    endpoint: '',
+    endpoint: 'https://formspree.io/f/xwlbaqqz',
     /** 이 시간 안에 응답이 없으면 전송을 포기합니다. (ms) */
     timeout: 15000,
   }),
