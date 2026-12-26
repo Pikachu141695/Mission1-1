@@ -21,6 +21,13 @@ const CONFIG = Object.freeze({
     cacheTtl: 5 * 60 * 1000,
   }),
 
+  contact: Object.freeze({
+    /** Formspree 폼 주소. 이 주소는 HTML의 action처럼 공개되는 값이라 비밀 키가 아닙니다. */
+    endpoint: '',
+    /** 이 시간 안에 응답이 없으면 전송을 포기합니다. (ms) */
+    timeout: 15000,
+  }),
+
   ui: Object.freeze({
     /** 이만큼 스크롤하면 헤더 배경색이 바뀝니다. (px) */
     headerScrollOffset: 60,

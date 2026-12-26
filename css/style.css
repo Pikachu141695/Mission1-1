@@ -1600,6 +1600,12 @@ strong {
   background-color: var(--color-danger-soft);
 }
 
+/* 전송 중에는 버튼이 눌리지 않는다는 것을 흐리게 보여 줍니다. */
+#submit-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 .form-note {
   font-size: 0.72rem;
   color: var(--color-muted);

@@ -49,6 +49,8 @@ const dom = {
   // Form
   form: $('#contact-form'),
   formStatus: $('#form-status'),
+  submitButton: $('#submit-button'),
+  submitLabel: $('#submit-label'),
 
   year: $('#year'),
 };
@@ -83,8 +85,10 @@ const state = {
     values: { name: '', email: '', message: '' },
     errors: { name: '', email: '', message: '' },
     touched: { name: false, email: false, message: false },
-    /** 'idle' | 'success' */
+    /** 'idle' | 'sending' | 'success' | 'error' */
     status: 'idle',
+    /** 전송에 실패했을 때 보여 줄 이유 */
+    failReason: '',
   },
 };
 
@@ -808,8 +812,9 @@ const initProjects = () => {
 };
 
 /* ==========================================================================
-   9. Contact 폼 (유효성 검사)
+   9. Contact 폼 (유효성 검사와 Formspree 전송)
       입력 이벤트 → 상태(errors) 변경 → 에러 메시지 렌더링
+      제출 이벤트 → 상태(status) 변경 → 버튼과 안내 문구 렌더링
    ========================================================================== */
 
 const fieldRules = {
@@ -862,8 +867,18 @@ const renderFormStatus = () => {
 
   if (state.form.status === 'success') {
     dom.formStatus.classList.add('is-success');
-    dom.formStatus.textContent = '메시지가 성공적으로 제출되었습니다. 곧 답변드릴게요!';
+    dom.formStatus.textContent = '메시지가 성공적으로 전송되었습니다. 곧 답변드릴게요!';
   }
+
+  if (state.form.status === 'error') {
+    dom.formStatus.classList.add('is-error');
+    dom.formStatus.textContent = state.form.failReason;
+  }
+
+  // 전송 중에는 버튼을 잠가 같은 메시지가 두 번 가지 않게 합니다.
+  const sending = state.form.status === 'sending';
+  dom.submitButton.disabled = sending;
+  dom.submitLabel.textContent = sending ? '보내는 중...' : '메시지 보내기';
 };
 
 const renderForm = () => {
@@ -877,6 +892,28 @@ const validateField = (field) => {
   state.form.errors[field.name] = rule ? rule(field.input.value) : '';
 };
 
+/** Formspree로 보냅니다. 실패하면 화면에 보여 줄 이유를 담아 에러를 던집니다. */
+const sendMessage = async (formData) => {
+  let response;
+  try {
+    response = await fetch(CONFIG.contact.endpoint, {
+      method: 'POST',
+      // 이 헤더가 있어야 Formspree가 감사 페이지로 이동시키지 않고 JSON으로 답합니다.
+      headers: { Accept: 'application/json' },
+      body: formData,
+      signal: AbortSignal.timeout(CONFIG.contact.timeout),
+    });
+  } catch {
+    throw new Error('서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 보내 주세요.');
+  }
+
+  if (response.ok) return;
+  if (response.status === 429) {
+    throw new Error('짧은 시간에 너무 많이 보냈습니다. 잠시 뒤에 다시 보내 주세요.');
+  }
+  throw new Error(`메시지를 보내지 못했습니다. 잠시 뒤에 다시 보내 주세요. (오류 코드 ${response.status})`);
+};
+
 const initForm = () => {
   renderForm();
 
@@ -887,7 +924,8 @@ const initForm = () => {
 
     state.form.values[field.name] = field.input.value;
 
-    if (state.form.status === 'success') {
+    // 다시 입력을 시작하면 지난 결과 문구를 지웁니다.
+    if (state.form.status === 'success' || state.form.status === 'error') {
       state.form.status = 'idle';
       renderFormStatus();
     }
@@ -908,9 +946,10 @@ const initForm = () => {
     renderFormField(field);
   });
 
-  // submit: 기본 동작 차단 → 전체 검사 → 상태 변경 → 렌더링
-  dom.form.addEventListener('submit', (event) => {
+  // submit: 기본 동작 차단 → 전체 검사 → 전송 → 상태 변경 → 렌더링
+  dom.form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (state.form.status === 'sending') return;
 
     let firstInvalid = null;
 
@@ -926,6 +965,19 @@ const initForm = () => {
       state.form.status = 'idle';
       renderFormStatus();
       firstInvalid.input.focus();
+      return;
+    }
+
+    state.form.status = 'sending';
+    renderFormStatus();
+
+    try {
+      await sendMessage(new FormData(dom.form));
+    } catch (error) {
+      // 실패: 적은 내용은 그대로 두어 다시 보낼 수 있게 합니다.
+      state.form.status = 'error';
+      state.form.failReason = error.message;
+      renderFormStatus();
       return;
     }
 

@@ -456,15 +456,18 @@
               <p class="field-error" id="message-error" role="alert"></p>
             </div>
 
+            <!-- 스팸 봇을 거르는 칸: 사람에게는 보이지 않고, 값이 있으면 Formspree가 무시합니다. -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+
             <button class="btn btn-primary btn-block" type="submit" id="submit-button">
-              메시지 보내기
+              <span id="submit-label">메시지 보내기</span>
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 12l16-8-6 16-2-6-8-2Z"></path>
               </svg>
             </button>
 
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            <p class="form-note">* 표시는 필수 항목입니다. 이 데모는 서버로 전송하지 않습니다.</p>
+            <p class="form-note">* 표시는 필수 항목입니다. 적은 내용은 Formspree를 거쳐 사이트 주인의 이메일로 전송됩니다.</p>
           </form>
         </div>
       </div>
