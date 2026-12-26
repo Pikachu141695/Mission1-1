@@ -160,6 +160,8 @@ main.js를 막고 저장값 dark로 새로고침: data-theme=dark (head의 테�
 
 ## 문의 폼
 
+Formspree를 연결하기 전 기록입니다. 연결한 뒤의 기록은 [README](../README.md#formspree-실제-전송)에 있습니다.
+
 ```text
 == 문의 폼
 빈 칸으로 "메시지 보내기" 누름
