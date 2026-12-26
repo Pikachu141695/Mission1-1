@@ -12,7 +12,7 @@
 | 저장소 | <https://github.com/Pikachu141695/Mission1-1> |
 | 확인한 환경 | Chrome 159(Ubuntu 24.04), 화면 너비 390, 768, 1024, 1280px |
 | 필수 요구사항 | 31개 중 29개 충족, 2개 일부 충족(헤더 배경색, 배포 주소에서 확인) |
-| 보너스 과제 | 4개 중 3개 완료, 1개 일부 완료. 문의 폼은 Formspree 접수까지 확인했고 이메일 도착은 확인 중입니다. |
+| 보너스 과제 | 4개 모두 완료. 문의 폼은 Formspree를 거쳐 실제 이메일로 도착합니다. |
 
 ## 둘러보는 순서
 
@@ -108,7 +108,7 @@ python -m http.server 8111
 | --- | --- | --- | --- |
 | 언어별 필터 버튼과 `array.filter()` | O | Python을 누르면 `Python · 8개 / 전체 19개` | [기록](#projects의-네-가지-상태), [코드](js/main.js#L578-L581) |
 | Hero 타이핑 효과 | O | `"Hello, "`에서 `"Hello, I'm Pikachu."`까지 한 글자씩 | [기록](#효과와-키보드), [코드](js/main.js#L319-L374) |
-| Formspree나 EmailJS로 실제 이메일 전송 | △ | 배포 주소에서 보낸 메시지가 Formspree 접수 목록에 도착. 받은 메일함 도착은 확인 중 | [기록](#formspree-실제-전송), [코드](js/main.js#L895-L915) |
+| Formspree나 EmailJS로 실제 이메일 전송 | O | 배포 주소에서 보낸 메시지가 Formspree 접수 목록을 거쳐 받은 메일함에 도착 | [기록](#formspree-실제-전송), [코드](js/main.js#L895-L915) |
 | 시스템 다크 모드 감지 (`prefers-color-scheme`) | O | 저장값 없이 시스템이 dark면 `data-theme=dark localStorage=null` | [기록](#다크-모드), [코드](index.html#L29-L32) |
 
 ## 과제 목표별 설명
@@ -493,7 +493,7 @@ name=홍길동, email=test@example.com, message=Mission1-1 문의 폼 전송 시
 Formspree 접수 목록: Dec 26, 07:49(UTC) test@example.com 홍길동, Spam으로 분류됨
 ```
 
-첫 메시지는 Formspree의 스팸 필터에 걸려 Spam 목록에 들어갔고, `Not Spam`으로 바꾸었습니다. 성공 응답은 "접수했다"는 뜻이지 "메일함에 도착했다"는 뜻은 아니라는 것을 알 수 있습니다.
+첫 메시지는 Formspree의 스팸 필터에 걸려 Spam 목록에 들어갔고, `Not Spam`으로 바꾸었습니다. 그 뒤 시험 메일이 받은 메일함에 도착한 것을 확인했습니다(2026-12-26). 성공 응답은 "접수했다"는 뜻이지 "메일함에 도착했다"는 뜻은 아니라는 것을 알 수 있습니다.
 
 실패 처리는 실제 서버 대신 가짜 응답을 돌려주어 로컬 서버에서 확인했습니다(Ubuntu 24.04, Playwright).
 
